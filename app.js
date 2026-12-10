@@ -137,8 +137,8 @@ function renderPreview() {
   preview.innerHTML = "";
   try {
     if (!source.trim()) {
-      preview.innerHTML = '<div class="placeholder">Tulis sintaks KaTeX untuk melihat hasilnya.</div>';
-    } else if (source.includes("$")) {
+      preview.innerHTML = '<div class="placeholder">Tulis teks atau sintaks KaTeX untuk melihat hasilnya.</div>';
+    } else {
       preview.textContent = source;
       renderMathInElement(preview, {
         delimiters: [
@@ -150,8 +150,6 @@ function renderPreview() {
         trust: false,
         ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
       });
-    } else {
-      katex.render(source, preview, {throwOnError:true, strict:"warn", trust:false, displayMode:true});
     }
     status.innerHTML = '<span class="status-dot"></span> Siap dirender';
   } catch (error) {
