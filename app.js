@@ -1,8 +1,8 @@
 const lessons = [
   {category:"Pengenalan KaTeX",icon:"⌘",items:[
     ["Apa itu KaTeX?","KaTeX adalah pustaka JavaScript untuk merender notasi matematika di halaman web. KaTeX bukan compiler dokumen LaTeX lengkap.","KaTeX merender ekspresi matematika langsung di browser. Pada proyek ini, semua contoh dijalankan melalui mesin KaTeX."],
-    ["Inline math","Gunakan delimiter \\( dan \\) untuk menulis rumus di dalam alur teks.","Teks dengan rumus \\(a^2+b^2=c^2\\) dapat berada dalam satu baris."],
-    ["Display math","Gunakan delimiter \\[ dan \\] untuk menampilkan rumus pada baris tersendiri.","Rumus display biasanya ditampilkan terpisah dan berada di tengah."],
+    ["Inline math","Gunakan satu tanda dolar di awal dan akhir rumus untuk menulis matematika di dalam kalimat, misalnya $a^2+b^2=c^2$.","Teks dengan rumus $a^2+b^2=c^2$ dapat berada dalam satu baris."],
+    ["Display math","Gunakan dua tanda dolar di awal dan akhir rumus untuk menampilkan rumus pada baris tersendiri: $...$.","Contoh: $\\frac{a+b}{c+d}$ akan ditampilkan terpisah dan berada di tengah."],
     ["Perintah dan argumen","Sebagian besar perintah dimulai dengan backslash. Argumen diletakkan di dalam kurung kurawal.","Perintah \\frac memiliki dua argumen: pembilang dan penyebut."],
     ["Kelompok kurung kurawal","Kurung kurawal mengelompokkan bagian yang menjadi satu argumen.","Gunakan x^{10} untuk pangkat sepuluh, bukan x^10 jika pangkatnya lebih dari satu karakter."],
     ["Spasi dalam rumus","Spasi biasa dalam mode matematika umumnya tidak mengatur jarak seperti teks. Gunakan perintah jarak matematika jika diperlukan.","Perintah jarak yang umum antara lain \\, untuk jarak tipis dan \\quad untuk jarak lebih lebar."]
@@ -118,6 +118,7 @@ const lessons = [
 ];
 
 const input = document.getElementById("latex-input");
+input.value = "$\n\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$";
 const preview = document.getElementById("preview");
 const errorBox = document.getElementById("render-error");
 const count = document.getElementById("editor-count");
@@ -137,17 +138,14 @@ function renderPreview() {
   try {
     if (!source.trim()) {
       preview.innerHTML = '<div class="placeholder">Tulis sintaks KaTeX untuk melihat hasilnya.</div>';
-    } else if (/\\\[|\\\]|\\\(|\\\)|\$\$/.test(source)) {
+    } else if (source.includes("$")) {
       preview.textContent = source;
       renderMathInElement(preview, {
         delimiters: [
-          {left: "$$", right: "$$", display: true},
-          {left: "\\[", right: "\\]", display: true},
-          {left: "\\(", right: "\\)", display: false}
+          {left: "$", right: "$", display: true},
+          {left: "$", right: "$", display: false}
         ],
-        throwOnError: true,
-        strict: "warn",
-        trust: false,
+        throwOnError: true, strict: "warn", trust: false,
         ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
       });
     } else {
@@ -176,7 +174,7 @@ input.addEventListener("keydown", function(event) {
   }
 });
 document.getElementById("reset-button").addEventListener("click", function() {
-  input.value = "\\\\[\\n  \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}\\n\\\\]";
+  input.value = "$$\n\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$";
   scheduleRender();
 });
 function escapeHTML(value) {
@@ -232,20 +230,31 @@ function renderCategories(query) {
 }
 function showLesson(item, category) {
   activeLesson = item.key;
-  let rendered = "";
+  const sampleText = item.sample.includes("$") ? item.sample : "$$\n" + item.sample + "\n$$";
+  const previewNode = document.createElement("div");
+  previewNode.className = "example-render";
+  previewNode.textContent = sampleText;
   try {
-    rendered = katex.renderToString(item.sample, {throwOnError:true, strict:"warn", trust:false, displayMode:true});
+    renderMathInElement(previewNode, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: true, strict: "warn", trust: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
   } catch (error) {
-    rendered = '<span class="placeholder">Contoh belum dapat dirender: '+escapeHTML(error.message)+'</span>';
+    previewNode.innerHTML = '<span class="placeholder">Contoh belum dapat dirender: '+escapeHTML(error.message)+'</span>';
   }
   detail.innerHTML =
     '<div class="detail-toolbar"><button class="back-button" type="button">← Semua materi</button><span class="lesson-kicker">'+escapeHTML(category)+'</span></div>'+
     '<h3 class="detail-title">'+escapeHTML(item.title)+'</h3>'+
     '<p class="lesson-description">'+escapeHTML(item.description)+'</p>'+
-    '<section class="lesson-section"><h4>Contoh sintaks KaTeX</h4><div class="code-sample"><button class="copy-button" type="button">Salin</button><code>'+escapeHTML(item.sample)+'</code></div></section>'+
-    '<section class="lesson-section"><h4>Hasil render</h4><div class="example-render">'+rendered+'</div></section>'+
-    '<div class="lesson-note">Contoh ini dirender menggunakan mesin KaTeX yang sama dengan pratinjau editor. KaTeX bukan compiler dokumen LaTeX lengkap. Jika suatu perintah tidak didukung KaTeX, gunakan alternatif yang tercantum pada dokumentasi resminya.</div>'+
+    '<section class="lesson-section"><h4>Contoh sintaks KaTeX</h4><div class="code-sample"><button class="copy-button" type="button">Salin</button><code>'+escapeHTML(sampleText)+'</code></div></section>'+
+    '<section class="lesson-section"><h4>Hasil render</h4></section>'+
+    '<div class="lesson-note">Gunakan <b>$...$</b> untuk rumus di dalam kalimat dan <b>$$...$$</b> untuk rumus pada baris tersendiri. Contoh ini dirender menggunakan KaTeX. KaTeX bukan compiler dokumen LaTeX lengkap.</div>'+
     '<button class="button button-primary try-button" type="button">Coba di Editor →</button>';
+  detail.querySelector(".lesson-section:nth-of-type(2)").appendChild(previewNode);
   moduleList.hidden = true;
   detail.hidden = false;
   detail.classList.add("active");
@@ -255,11 +264,11 @@ function showLesson(item, category) {
     renderCategories(search.value);
   });
   detail.querySelector(".copy-button").addEventListener("click", async function() {
-    try { await navigator.clipboard.writeText(item.sample); this.textContent = "Tersalin"; }
+    try { await navigator.clipboard.writeText(sampleText); this.textContent = "Tersalin"; }
     catch(error) { this.textContent = "Salin manual"; }
   });
   detail.querySelector(".try-button").addEventListener("click", function() {
-    input.value = item.sample;
+    input.value = sampleText;
     scheduleRender();
     input.focus();
   });
