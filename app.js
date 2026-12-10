@@ -203,7 +203,7 @@ function renderCategories(query) {
     matches.push.apply(matches, items);
     const section = document.createElement("details");
     section.className = "category";
-    section.open = Boolean(q) || groupIndex === 0;
+    section.open = Boolean(q) || group.category === "Pengenalan KaTeX";
     const summaryEl = document.createElement("summary");
     summaryEl.innerHTML = '<span class="category-icon">'+escapeHTML(group.icon)+'</span><span>'+escapeHTML(group.category)+'</span><span class="category-count">'+items.length+' materi</span>';
     const links = document.createElement("div");
