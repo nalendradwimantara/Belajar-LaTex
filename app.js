@@ -142,10 +142,12 @@ function renderPreview() {
       preview.textContent = source;
       renderMathInElement(preview, {
         delimiters: [
-          {left: "$", right: "$", display: true},
+          {left: "$$", right: "$$", display: true},
           {left: "$", right: "$", display: false}
         ],
-        throwOnError: true, strict: "warn", trust: false,
+        throwOnError: true,
+        strict: "warn",
+        trust: false,
         ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
       });
     } else {
