@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Belajar sintaks matematika dengan KaTeX melalui editor dan pratinjau langsung.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Belajar KaTeX</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Beranda Belajar KaTeX">
+      <span class="brand-mark">K</span>
+      <span><strong>Belajar KaTeX</strong><small>Ruang belajar notasi matematika</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="engine-status"><span class="status-dot"></span> KaTeX aktif</span>
+      <a class="docs-link" href="https://katex.org/docs/supported.html" target="_blank" rel="noreferrer">Dokumentasi KaTeX ↗</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="left-column" aria-label="Editor dan pratinjau">
+      <section class="panel editor-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">AREA 01</span><h1>Editor LaTeX</h1><p>Tulis sintaks matematika dan lihat hasilnya secara langsung.</p></div>
+          <button id="reset-button" class="button button-quiet" type="button">Atur ulang</button>
+        </div>
+        <label class="sr-only" for="latex-input">Editor sintaks KaTeX</label>
+        <textarea id="latex-input" spellcheck="false" autocapitalize="off" autocomplete="off">\[
+  \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\]</textarea>
+        <div class="editor-footer">
+          <span id="editor-count">0 karakter</span>
+          <span>Gunakan sintaks yang didukung KaTeX</span>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-heading compact-heading">
+          <div><span class="eyebrow">AREA 02</span><h2>Pratinjau hasil</h2></div>
+          <span id="render-status" class="render-status"><span class="status-dot"></span> Siap dirender</span>
+        </div>
+        <div id="preview" class="preview-content" aria-live="polite">
+          <div class="placeholder">Hasil rumus akan tampil di sini.</div>
+        </div>
+        <div id="render-error" class="render-error" role="status" hidden></div>
+      </section>
+    </section>
+
+    <aside class="panel learning-panel" aria-label="Modul pembelajaran">
+      <div class="learning-header">
+        <span class="eyebrow">AREA 03</span>
+        <h2>Modul pembelajaran</h2>
+        <p>Temukan materi, pelajari sintaks, lalu coba langsung di editor.</p>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Cari materi atau sintaks..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div id="search-summary" class="search-summary">Pilih kategori untuk mulai belajar.</div>
+      </div>
+      <nav id="module-list" class="module-list" aria-label="Daftar kategori materi"></nav>
+      <section id="lesson-detail" class="lesson-detail" aria-live="polite">
+        <div class="lesson-welcome">
+          <div class="welcome-icon">∑</div>
+          <h3>Mulai belajar KaTeX</h3>
+          <p>Pilih salah satu materi pada daftar kategori. Setiap materi dilengkapi penjelasan, contoh sintaks, dan tombol untuk mencobanya.</p>
+        </div>
+      </section>
+      <div class="learning-footer">Materi berfokus pada fitur matematika yang didukung KaTeX.</div>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <span>Belajar KaTeX</span><span>Editor dan pratinjau menggunakan KaTeX 0.16.22</span>
+  </footer>
+</body>
+</html>
