@@ -123,3 +123,50 @@ button,input,textarea{font:inherit}
   text-align:center;
   margin:1em 0;
 }
+
+/* Green visual identity and slightly larger editor/preview typography */
+:root{
+ --bg:#e8f3eb;
+ --surface:#f5fbf6;
+ --surface-soft:#e5f1e8;
+ --line:#c9dfcf;
+ --text:#1d3527;
+ --muted:#617b69;
+ --accent:#23834d;
+ --accent-soft:#dcefe2;
+ --success:#23834d;
+ --shadow:0 5px 20px rgba(28,83,48,.08);
+}
+body{background:linear-gradient(135deg,#e7f2e9 0%,#dcecdf 100%)}
+.topbar{background:rgba(241,249,243,.97);border-bottom-color:#c9dfcf}
+.brand-mark{background:linear-gradient(145deg,#2f9b5d,#176b3b);font-size:14px;letter-spacing:-.5px}
+.docs-link{color:#237b49}
+.panel{background:#f3faf5;border-color:#c7ddcd;box-shadow:0 6px 22px rgba(32,91,52,.07)}
+.editor-panel,.preview-panel{background:#f1f8f3}
+.learning-panel{background:#f4faf5}
+.learning-header{background:#e8f4eb;border-bottom-color:#c9dfcf}
+.learning-footer{background:#e8f4eb;border-top-color:#c9dfcf;color:#64816d}
+.search-box{background:#f8fcf9;border-color:#c8ddce}
+.search-box kbd{border-color:#c8ddce;background:#edf6ef}
+.category[open]{background:#eaf5ed;border-color:#c6dfce}
+.category-icon{background:#d9eddf;color:#217847}
+.lesson-link{color:#54705d}
+.lesson-link:hover,.lesson-link.active{background:#dcefe2;color:#176b3b}
+.preview-content{background:#fbfefb;border-color:#c6ddcc;font-size:19px}
+.preview-content .katex{font-size:1.08em}
+#latex-input{font-size:13px;line-height:1.8;background:#172b20;border-color:#294a35;color:#e4f7e9}
+#latex-input:focus{border-color:#4baf70;box-shadow:0 0 0 3px rgba(35,131,77,.16)}
+.panel-heading h1,.panel-heading h2{font-size:15px}
+.panel-heading p{font-size:11px;line-height:1.55}
+.button-primary{background:#23834d}
+.button-quiet{background:#e1efe4;color:#315e40}
+.back-button{background:#e1efe4;color:#315e40}
+.code-sample{background:#172b20;color:#e4f7e9}
+.copy-button{background:#254632;border-color:#3a6749}
+.example-render{background:#fbfefb;border-color:#c8ddce;font-size:17px}
+.lesson-note{background:#e7f3e9;color:#526e5a}
+.site-footer{color:#54745d}
+.status-dot{background:#23834d}
+@media(max-width:760px){
+ .workspace{background:transparent}
+}
