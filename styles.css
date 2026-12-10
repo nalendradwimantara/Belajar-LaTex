@@ -82,3 +82,31 @@ button,input,textarea{font:inherit}
   .panel-heading h1,.panel-heading h2{font-size:13px}
   .editor-footer span:last-child{display:none}
 }
+
+/* Readability pass for the learning module */
+.learning-header h2{font-size:18px}
+.learning-header p{font-size:12px;line-height:1.55}
+.search-box{height:40px}
+.search-box input{font-size:12px}
+.search-summary{font-size:10px}
+.category summary{font-size:12px;padding:10px 9px}
+.category-icon{width:26px;height:26px;font-size:12px}
+.category-count{font-size:10px}
+.lesson-links{padding-left:42px}
+.lesson-link{font-size:12px;padding:8px 9px;line-height:1.45}
+.detail-title{font-size:20px}
+.lesson-description{font-size:13px;line-height:1.75}
+.lesson-section h4{font-size:11px}
+.code-sample{font-size:11px;line-height:1.75}
+.copy-button{font-size:10px}
+.example-render{font-size:16px;min-height:68px}
+.lesson-note{font-size:11px;line-height:1.7}
+.back-button{font-size:11px;padding:8px 10px}
+.lesson-kicker{font-size:9px}
+.no-results{font-size:12px}
+@media(max-width:760px){
+ .learning-header h2{font-size:17px}
+ .category summary{font-size:12px}
+ .lesson-link{font-size:12px}
+ .lesson-description{font-size:12px}
+}
