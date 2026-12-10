@@ -174,9 +174,7 @@ input.addEventListener("keydown", function(event) {
   }
 });
 document.getElementById("reset-button").addEventListener("click", function() {
-  input.value = String.raw\`\\[
-  \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}
-\\]\`;
+  input.value = "\\\\[\\n  \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}\\n\\\\]";
   scheduleRender();
 });
 function escapeHTML(value) {
