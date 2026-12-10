@@ -205,7 +205,7 @@ function renderCategories(query) {
     matches.push.apply(matches, items);
     const section = document.createElement("details");
     section.className = "category";
-    section.open = Boolean(q) || groupIndex === 0 || items.some(function(item){return item.key===activeLesson;});
+    section.open = Boolean(q) || groupIndex === 0;
     const summaryEl = document.createElement("summary");
     summaryEl.innerHTML = '<span class="category-icon">'+escapeHTML(group.icon)+'</span><span>'+escapeHTML(group.category)+'</span><span class="category-count">'+items.length+' materi</span>';
     const links = document.createElement("div");
@@ -213,17 +213,12 @@ function renderCategories(query) {
     items.forEach(function(item) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "lesson-link" + (activeLesson === item.key ? " active" : "");
+      button.className = "lesson-link";
       button.textContent = item.title;
-      button.setAttribute("aria-expanded", activeLesson === item.key ? "true" : "false");
       button.addEventListener("click", function() {
-        activeLesson = activeLesson === item.key ? null : item.key;
-        renderCategories(search.value);
+        showLesson({title:item.title, description:item.description, sample:item.sample, key:item.key}, group.category);
       });
       links.appendChild(button);
-      if (activeLesson === item.key) {
-        links.appendChild(buildLesson(item, group.category));
-      }
     });
     section.appendChild(summaryEl);
     section.appendChild(links);
@@ -231,46 +226,52 @@ function renderCategories(query) {
   });
   summary.textContent = q ? matches.length+" materi ditemukan." : "Tersedia "+allLessons().length+" materi dalam "+lessons.length+" kategori.";
   if (!matches.length) moduleList.innerHTML = '<div class="no-results">Materi tidak ditemukan. Coba kata kunci lain, misalnya “pecahan”, “matrix”, atau “integral”.</div>';
+  moduleList.hidden = false;
+  detail.hidden = true;
+  detail.classList.remove("active");
 }
-function buildLesson(item, category) {
-  const card = document.createElement("article");
-  card.className = "inline-lesson";
+function showLesson(item, category) {
+  activeLesson = item.key;
   let rendered = "";
   try {
     rendered = katex.renderToString(item.sample, {throwOnError:true, strict:"warn", trust:false, displayMode:true});
   } catch (error) {
     rendered = '<span class="placeholder">Contoh belum dapat dirender: '+escapeHTML(error.message)+'</span>';
   }
-  card.innerHTML =
-    '<div class="inline-lesson-head"><div><div class="lesson-kicker">'+escapeHTML(category)+'</div><h3>'+escapeHTML(item.title)+'</h3></div><button class="close-lesson" type="button">Tutup ×</button></div>'+
+  detail.innerHTML =
+    '<div class="detail-toolbar"><button class="back-button" type="button">← Semua materi</button><span class="lesson-kicker">'+escapeHTML(category)+'</span></div>'+
+    '<h3 class="detail-title">'+escapeHTML(item.title)+'</h3>'+
     '<p class="lesson-description">'+escapeHTML(item.description)+'</p>'+
     '<section class="lesson-section"><h4>Contoh sintaks KaTeX</h4><div class="code-sample"><button class="copy-button" type="button">Salin</button><code>'+escapeHTML(item.sample)+'</code></div></section>'+
     '<section class="lesson-section"><h4>Hasil render</h4><div class="example-render">'+rendered+'</div></section>'+
-    '<div class="lesson-note">Contoh dirender menggunakan mesin KaTeX yang sama dengan pratinjau editor. KaTeX bukan compiler dokumen LaTeX lengkap.</div>'+
+    '<div class="lesson-note">Contoh ini dirender menggunakan mesin KaTeX yang sama dengan pratinjau editor. KaTeX bukan compiler dokumen LaTeX lengkap. Jika suatu perintah tidak didukung KaTeX, gunakan alternatif yang tercantum pada dokumentasi resminya.</div>'+
     '<button class="button button-primary try-button" type="button">Coba di Editor →</button>';
-  card.querySelector(".close-lesson").addEventListener("click", function(){
-    activeLesson=null;
+  moduleList.hidden = true;
+  detail.hidden = false;
+  detail.classList.add("active");
+  detail.scrollTop = 0;
+  detail.querySelector(".back-button").addEventListener("click", function() {
+    activeLesson = null;
     renderCategories(search.value);
   });
-  card.querySelector(".copy-button").addEventListener("click", async function(){
-    try { await navigator.clipboard.writeText(item.sample); this.textContent="Tersalin"; }
-    catch(error) { this.textContent="Salin manual"; }
+  detail.querySelector(".copy-button").addEventListener("click", async function() {
+    try { await navigator.clipboard.writeText(item.sample); this.textContent = "Tersalin"; }
+    catch(error) { this.textContent = "Salin manual"; }
   });
-  card.querySelector(".try-button").addEventListener("click", function(){
-    input.value=item.sample;
+  detail.querySelector(".try-button").addEventListener("click", function() {
+    input.value = item.sample;
     scheduleRender();
     input.focus();
   });
-  return card;
 }
-search.addEventListener("input", function() { renderCategories(search.value); });
+search.addEventListener("input", function() { activeLesson = null; renderCategories(search.value); });
 search.addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
     const first = allLessons().find(function(item) {
       const q = search.value.toLocaleLowerCase("id");
       return (item.category+" "+item.title+" "+item.description+" "+item.sample).toLocaleLowerCase("id").includes(q);
     });
-    if (first) { activeLesson = first.key; renderCategories(search.value); }
+    if (first) showLesson(first, first.category);
   }
 });
 document.addEventListener("keydown", function(event) {
