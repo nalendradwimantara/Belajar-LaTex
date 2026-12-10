@@ -110,3 +110,16 @@ button,input,textarea{font:inherit}
  .lesson-link{font-size:12px}
  .lesson-description{font-size:12px}
 }
+/* Preview follows normal document flow; only display math is centered */
+.preview-content{
+  display:block;
+  text-align:left;
+  text-align-last:auto;
+  align-content:start;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.preview-content .katex-display{
+  text-align:center;
+  margin:1em 0;
+}
