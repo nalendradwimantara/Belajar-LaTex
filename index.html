@@ -8,10 +8,10 @@
   <title>Belajar KaTeX</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
@@ -29,7 +29,7 @@
     <section class="left-column" aria-label="Editor dan pratinjau">
       <section class="panel editor-panel">
         <div class="panel-heading">
-          <div><span class="eyebrow">AREA 01</span><h1>Editor LaTeX</h1><p>Tulis sintaks matematika dan lihat hasilnya secara langsung.</p></div>
+          <div><h1>Editor LaTeX</h1><p>Tulis sintaks matematika dan lihat hasilnya secara langsung.</p></div>
           <button id="reset-button" class="button button-quiet" type="button">Atur ulang</button>
         </div>
         <label class="sr-only" for="latex-input">Editor sintaks KaTeX</label>
@@ -44,7 +44,7 @@
 
       <section class="panel preview-panel">
         <div class="panel-heading compact-heading">
-          <div><span class="eyebrow">AREA 02</span><h2>Pratinjau hasil</h2></div>
+          <div><h2>Pratinjau hasil</h2></div>
           <span id="render-status" class="render-status"><span class="status-dot"></span> Siap dirender</span>
         </div>
         <div id="preview" class="preview-content" aria-live="polite">
@@ -56,7 +56,7 @@
 
     <aside class="panel learning-panel" aria-label="Modul pembelajaran">
       <div class="learning-header">
-        <span class="eyebrow">AREA 03</span>
+        
         <h2>Modul pembelajaran</h2>
         <p>Temukan materi, pelajari sintaks, lalu coba langsung di editor.</p>
         <label class="search-box">
