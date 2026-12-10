@@ -141,8 +141,8 @@ function renderPreview() {
       renderMathInElement(preview, {
         delimiters: [
           {left: "$$", right: "$$", display: true},
-          {left: "\\\\[", right: "\\\\]", display: true},
-          {left: "\\\\(", right: "\\\\)", display: false}
+          {left: "\\[", right: "\\]", display: true},
+          {left: "\\(", right: "\\)", display: false}
         ],
         throwOnError: true,
         strict: "warn",
@@ -174,7 +174,9 @@ input.addEventListener("keydown", function(event) {
   }
 });
 document.getElementById("reset-button").addEventListener("click", function() {
-  input.value = "\\\\[\\n  \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}\\n\\\\]";
+  input.value = String.raw\`\\[
+  \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}
+\\]\`;
   scheduleRender();
 });
 function escapeHTML(value) {
